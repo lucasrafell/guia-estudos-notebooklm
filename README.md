@@ -1,5 +1,21 @@
 # 📚 Caderno Temático: Programação Orientada a Objetos em Java
 
+## Sumário
+- Contexto
+- Objetivos Gerais
+- Objetivos Específicos
+- Justificativa
+- Curadoria de Fontes
+- Engenharia de Prompts e Cicatrizes
+- Miniguia de Estudos
+  - Resumos Estruturados
+  - Glossário
+  - Prompts Reutilizáveis
+
+
+
+# 📚 Caderno Temático: Programação Orientada a Objetos em Java
+
 ## Contexto
 
 A Programação Orientada a Objetos (POO) é um dos paradigmas mais utilizados no desenvolvimento de software moderno.
@@ -40,7 +56,7 @@ sistemas desenvolvidos atualmente. Além disso, o conhecimento em POO é um dos 
 da área de desenvolvimento de software, sendo amplamente exigido em projetos acadêmicos e no mercado de trabalho.
 
 
-
+# Curadoria de Fontes
 
 | Fonte                                               | Tipo         | Objetivo                 | Justificativa                    |  
 | ----------------------------------------------------| ------------ | ------------------------ | -------------------------------- |
@@ -60,37 +76,44 @@ da área de desenvolvimento de software, sendo amplamente exigido em projetos ac
 
 
 
-# Engenharia de Prompts e Cicatrizes
+## Engenharia de Prompts e Cicatrizes
 
-# Objetivo
 
 Nesta etapa, foram registrados os prompts utilizados para estudar Programação Orientada a Objetos em Java, os resultados obtidos e as dificuldades encontradas durante
 a interação com a Inteligência Artificial. O objetivo é demonstrar o processo de aprendizado, a evolução das perguntas realizadas e a capacidade de refinar consultas 
 para obter respostas mais completas e precisas.
 
-Exemplo 1 – Conceito de Encapsulamento
-Prompt Inicial
-"O que é encapsulamento em Java?"
-Resultado Obtido
+## Exemplo 1 – Conceito de Encapsulamento
+
+### Prompt Inicial
+
+    "O que é encapsulamento em Java?"
+
+### Resultado Obtido
+
 "O encapsulamento é um dos conceitos fundamentais da Orientação a Objetos e pode ser resumido pela regra de "não mostrar as cartas do seu baralho"
-. Em vez de enxergar um programa como um bloco monolítico, o encapsulamento permite dividi-lo em partes menores, ocultando os detalhes internos de como cada objeto realiza seu trabalho (a implementação) e expondo apenas o que é estritamente necessário para o mundo exterior (a interface)
-.
+ Em vez de enxergar um programa como um bloco monolítico, o encapsulamento permite dividi-lo em partes menores, ocultando os detalhes internos de como cada objeto realiza seu 
+trabalho (a implementação) e expondo apenas o que é estritamente necessário para o mundo exterior (a interface)
+
 O encapsulamento efetivo é construído sobre três pilares essenciais:
-Abstração: simplificar um problema focando apenas nos detalhes pertinentes
-.
-Ocultação da implementação: proteger o objeto de interações externas inadequadas e vice-versa
-.
-Divisão de responsabilidades: garantir que cada objeto cuide de sua própria lógica e regras de negócio, gerando um baixo acoplamento
-.
+
+    Abstração: simplificar um problema focando apenas nos detalhes pertinentes.
+
+    Ocultação da implementação: proteger o objeto de interações externas inadequadas e vice-versa.
+
+    Divisão de responsabilidades: garantir que cada objeto cuide de sua própria lógica e regras de negócio, gerando um baixo acoplamento.
+
 Por que encapsular?
-Se deixarmos os dados e variáveis de um objeto expostos publicamente, qualquer código externo poderá alterar o estado interno do objeto de forma direta
-. Isso abre espaço para que o objeto fique em um estado inconsistente ou inválido
-.
-Ao encapsular, protegemos os atributos com modificadores de acesso (como o private) e centralizamos a responsabilidade de alteração e validação de regras dentro do próprio objeto, facilitando também futuras alterações de lógica sem impactar quem utiliza a classe
-.
-Exemplo Prático: O problema de não encapsular
-Imagine que temos uma classe que representa um item de compra e queremos aplicar um desconto que não pode ser maior que 100% (ou seja, deve estar entre 0 e 1 no código)
-:
+
+ Se deixarmos os dados e variáveis de um objeto expostos publicamente, qualquer código externo poderá alterar o estado interno do objeto de forma direta
+Isso abre espaço para que o objeto fique em um estado inconsistente ou inválido.
+
+ Ao encapsular, protegemos os atributos com modificadores de acesso (como o private) e centralizamos a responsabilidade de alteração e validação de regras dentro do próprio objeto, facilitando 
+também futuras alterações de lógica sem impactar quem utiliza a classe.
+
+Exemplo Prático: 
+O problema de não encapsular. Imagine que temos uma classe que representa um item de compra e queremos aplicar um desconto que não pode ser maior que 100% (ou seja, deve estar entre 0 e 1 no código):
+
 // CLASSE SEM ENCAPSULAMENTO (Ruim)
 public class ItemIncorreto {
     public double precoUnitario;
@@ -108,9 +131,10 @@ public class ItemIncorreto {
         return total - totalDesconto;
     }
 }
-Se um usuário utilizar essa classe incorreta, ele poderá modificar o atributo diretamente e colocar o objeto em um estado inválido
-:
-public class Executor {
+
+Se um usuário utilizar essa classe incorreta, ele poderá modificar o atributo diretamente e colocar o objeto em um estado inválido:
+
+ public class Executor {
     public static void main(String[] args) {
         ItemIncorreto monitor = new ItemIncorreto(600.0, 1);
         
@@ -120,14 +144,14 @@ public class Executor {
         // Isso resultará em um total negativo absurdo!
         System.out.println("Total incorreto: $" + monitor.getTotalAjustado()); 
     }
-}
-Resolvendo o problema com Encapsulamento em Java
-Para aplicar o encapsulamento, devemos:
-Alterar a visibilidade das variáveis para private, impedindo o acesso direto de fora da classe
-.
-Criar métodos públicos de acesso controlados (Getters e Setters) apenas se houver real necessidade, incluindo validações
-.
+} 
+
+Resolvendo o problema com Encapsulamento em Java. Para aplicar o encapsulamento, devemos:
+Alterar a visibilidade das variáveis para private, impedindo o acesso direto de fora da classe. Criar métodos públicos de acesso controlados (Getters e Setters) apenas se houver real 
+necessidade, incluindo validações
+
 // CLASSE ENCAPSULADA (Correto)
+
 public class ItemEncapsulado {
     private double precoUnitario; // Atributos protegidos (private)
     private double desconto;      
@@ -157,8 +181,9 @@ public class ItemEncapsulado {
         return total - totalDesconto;
     }
 }
-Agora, ao tentar inserir um valor inválido de fora, o erro é capturado pela validação interna e o estado do objeto permanece protegido e consistente
-:
+
+Agora, ao tentar inserir um valor inválido de fora, o erro é capturado pela validação interna e o estado do objeto permanece protegido e consistente:
+
 public class Executor {
     public static void main(String[] args) {
         ItemEncapsulado monitor = new ItemEncapsulado(600.0, 1);
@@ -174,16 +199,14 @@ A IA forneceu uma resposta bastante completa, apresentando a definição de enca
 (abstração, ocultação da implementação e divisão de responsabilidades) e exemplos práticos em Java utilizando modificadores de acesso e validações de atributos.
 
 
-
-
 # Resumos Estruturados
 
-# Classes e Objetos
+## Classes e Objetos
 
 Uma classe é um modelo que define atributos e comportamentos de um determinado tipo de objeto. Um objeto é uma instância dessa classe, ou seja, uma entidade criada a 
 partir do modelo definido.
 
-# Exemplo:
+Exemplo:
 
 public class Pessoa {
     String nome;
@@ -194,7 +217,7 @@ p.nome = "Lucas";
 p.idade = 21;
 
 
-# Encapsulamento
+## Encapsulamento
 
 O encapsulamento consiste em ocultar os detalhes internos de implementação de um objeto e permitir o acesso aos seus dados de forma controlada, geralmente por meio de 
 métodos públicos. 
@@ -207,7 +230,7 @@ Facilidade de manutenção;
 Menor acoplamento entre classes.
 
 
-# Herança
+## Herança
 
 A herança permite que uma classe reutilize atributos e métodos de outra classe.
 
@@ -223,7 +246,7 @@ class Cachorro extends Animal {
 }
 
 
-# Polimorfismo
+## Polimorfismo
 
 O polimorfismo permite que um mesmo método tenha comportamentos diferentes dependendo do objeto que o executa.
 
@@ -233,7 +256,7 @@ Animal a = new Cachorro();
 a.emitirSom();
 
 
-# Abstração
+## Abstração
 
 A abstração consiste em representar apenas as características essenciais de um objeto, escondendo detalhes desnecessários.
 
@@ -243,7 +266,7 @@ Classes abstratas;
 Interfaces.
 
 
-# Interfaces
+## Interfaces
 
 As interfaces definem contratos que outras classes devem implementar.
 
@@ -254,7 +277,7 @@ interface Pagamento {
 }
 
 
-# Construtores
+## Construtores
 
 São métodos especiais utilizados para inicializar objetos.
 
@@ -265,8 +288,7 @@ public Pessoa(String nome) {
 }
 
 
-
-
+dit
 
 | Termo          | Definição                                        |
 | -------------- | ------------------------------------------------ |
@@ -292,7 +314,7 @@ public Pessoa(String nome) {
 # Para aprender um conceito
 
     "Explique [conceito] em Java de forma didática, com exemplos e aplicações práticas."
-    
+
 # Para revisar conteúdo
 
     "Resuma o conceito de [conceito] em Java em tópicos."
